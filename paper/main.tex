@@ -67,7 +67,7 @@ Fumbles such as Price's happen all the time, and coaches often treat a fumble as
 
 Outcome bias is when an observer judges the quality of a decision by how it turned out rather than by how good the reasoning and information were at the time \citep{baron1988outcome}. More recently, it has been studied in sports \citep{lefgren2015sticking, meier2023replication, gauriot2019fooled, ferguson2025supervisors}. However, these studies largely examine how a team changes its strategy after a win or loss rather than how an individual player is penalized, and have not examined a single, identifiable mistake by one player at the play level in the NFL.
 
-This study of fumble recoveries provides a more explicit comparison. The mistake (the fumble) is committed by an identifiable player, and the outcome (the recovery) is largely decided by the ball's bouncing happenstance that the player does not control. Of course, an NFL game is incredibly dynamic and there are situations in which one fumble is ``worse'' than another, but the abundance of play-level data lets me control for many of these situations. Consistent with existing NFL analyses \citep{stuart2012fumbles, waters2013bench}, I find that the recovery outcome is largely unpredictable from observable characteristics (out-of-sample AUCs ranging from 0.47 to 0.51).
+This study of fumble recoveries provides a more explicit comparison. The mistake (the fumble) is committed by an identifiable player, and the outcome (the recovery) is largely decided by the ball's bouncing happenstance that the player does not control. Of course, an NFL game is incredibly dynamic and there are situations in which one fumble is ``worse'' than another, but the abundance of play-level data lets me control for many of these situations. Consistent with existing NFL analyses \citep{stuart2012fumbles, waters2013bench}, I find that the recovery outcome is largely unpredictable from observable characteristics (out-of-sample AUCs ranging from 0.46 to 0.52).
 
 I use nflverse play-by-play data for all regular-season games from 2010 through 2025, which allows me to identify the first fumble by a running back in each team-game and measure the runner's share of his team's running-back carries in the five carries before the fumble and in the first five carries on subsequent possessions. I primarily focus on the comparison between fumbles recovered by the defense and fumbles recovered by a teammate of the fumbler (my strict sample), while my broad sample also includes self-recoveries and fumbles that roll out of bounds. I employ a difference-in-differences design to test whether the fumbler's carry share falls more after a lost fumble than after a teammate-recovered fumble (H1).
 
@@ -322,7 +322,7 @@ Consistent with H5, the penalty is smaller for players with greater status acros
 
 This entire paper rests on the premise that the recovery of a fumble is a largely random process, attributing the outcome of whether the defense or a teammate ultimately recovers the ball largely to luck. It is this premise that allows me to attribute the additional penalty following a lost fumble to outcome bias rather than to a difference in the nature of the mistake itself.
 
-To test this premise, I employ both a logistic regression and a gradient-boosted classifier to predict who recovers the fumble based on observable pre-fumble characteristics (testing the models out-of-sample and holding out all fumbles by a given player together). As evidenced in Table~\ref{tab:auc}, the out-of-sample AUC ranges from 0.47 to 0.51 across both models and samples, suggesting that the models are no better at predicting the recovery outcome than a random guess (AUC = 0.5).
+To test this premise, I employ both a logistic regression and a gradient-boosted classifier to predict who recovers the fumble based on observable pre-fumble characteristics (testing the models out-of-sample and holding out all fumbles by a given player together). As evidenced in Table~\ref{tab:auc}, the out-of-sample AUC ranges from 0.46 to 0.52 across both models and samples, suggesting that the models are no better at predicting the recovery outcome than a random guess (AUC = 0.5).
 
 \begin{table}[htbp]\centering\small
 \caption{Out-of-sample predictability of the recovery outcome}
@@ -331,8 +331,8 @@ To test this premise, I employ both a logistic regression and a gradient-boosted
 \toprule
 Sample & AUC, logistic & AUC, gradient boosting \\
 \midrule
-Broad (lost vs.\ all retained)   & 0.511 & 0.467 \\
-Strict (lost vs.\ teammate)      & 0.480 & 0.495 \\
+Broad (lost vs.\ all retained)   & 0.518 & 0.463 \\
+Strict (lost vs.\ teammate)      & 0.485 & 0.485 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -342,11 +342,11 @@ Of course, one could argue that there are certain types of fumbles that are more
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{fig_fumble_characteristics.png}
-\caption{Fumble characteristics by recovery outcome (strict sample). Dots show the share of fumbles with each characteristic; bars show 95\% confidence intervals clustered by player. The underlying shares are in Appendix Table~\ref{tab:type}.}
+\caption{Fumble characteristics by recovery outcome (strict sample). Dots show the share of fumbles with each characteristic; bars show 95\% confidence intervals clustered by player.}
 \label{fig:fumblechar}
 \end{figure}
 
-Across all of these characteristics, the standardized differences between the treated and control groups are less than 0.1 in absolute value. Furthermore, when I attempt to predict the recovery outcome based on these fumble-specific characteristics, the models are once again no better than a random guess (out-of-sample AUCs of 0.45 and 0.51). Incorporating these characteristics as additional control variables in my DiD regression also leaves the coefficient virtually unchanged ($-12.2$ percentage points versus my original estimate of $-12.1$), further lending credibility to the premise that the recovery outcome is largely independent of the nature of the fumble.
+Across all of these characteristics, the standardized differences between the treated and control groups are less than 0.1 in absolute value. Furthermore, when I attempt to predict the recovery outcome based on these fumble-specific characteristics, the models are once again no better than a random guess (out-of-sample AUCs of 0.43 and 0.49). Incorporating these characteristics as additional control variables in my DiD regression also leaves the coefficient virtually unchanged ($-12.2$ percentage points versus my original estimate of $-12.1$), further lending credibility to the premise that the recovery outcome is largely independent of the nature of the fumble.
 
 \subsection{Extended Analysis on Parallel Trends}
 \label{sec:ptextended}
@@ -386,7 +386,7 @@ I also find that the penalty is significantly greater for fumbles that occur in 
 
 \subsection{Relation to Prior Findings}
 
-My findings support and extend the evidence of outcome bias found in \citet{lefgren2015sticking} and \citet{meier2023replication} to a more individualized setting. The economic magnitude of my findings is also comparable to that of \citet{roach2024updating}: in their study, a prior failed fourth-down conversion lowers the probability of another attempt by about two percentage points relative to a baseline of 20 percent (a 10 percent decrease), whereas in my study, losing a fumble lowers the fumbler's carry share by an additional 12.1 percentage points relative to a baseline of about 57 percent (a roughly 20 percent decrease).
+My findings support and extend the evidence of outcome bias found in \citet{lefgren2015sticking} and \citet{meier2023replication} to a more individualized setting. The economic magnitude of my findings is also comparable to that of \citet{roach2024updating}: in their study, a prior failed fourth-down conversion lowers the probability of another attempt by about two percentage points relative to a baseline of about 17 percent (a roughly 13 percent decrease), whereas in my study, losing a fumble lowers the fumbler's carry share by an additional 12.1 percentage points relative to a baseline of about 57 percent (a roughly 20 percent decrease).
 
 \subsection{Limitations and Future Work}
 \label{sec:limits}
@@ -462,8 +462,8 @@ Played next game (any offensive snap) & $5.01$ & (5.25) & 339 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item All regressions include the control variables and fixed effects from Table~\ref{tab:main}. Next-game carry-share regressions also control for previous-game carry share. Snap-count data are available from 2013 onward.
-\item Each row is a separate regression. Estimates are in percentage points, with player-clustered standard errors in parentheses unless otherwise noted.
+\item Each row reports the estimate from a separate regression using the controls and fixed effects from Table~\ref{tab:main}. For next-game carry share, I also control for the runner's carry share in the previous game. Given the availability of snap-count data, the snap-share analysis is restricted to 2013 onward.
+\item Estimates are in percentage points, with standard errors clustered by player in parentheses.
 $^{*}p<0.1$; $^{**}p<0.05$; $^{***}p<0.01$.
 \end{tablenotes}
 \end{threeparttable}
@@ -490,8 +490,8 @@ Next game ($\geq 5$ carries): EPA per carry & $-0.019$ & (0.024) & 461 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item Future fumble-rate regressions require at least 50 subsequent carries and control for career fumble rate, experience, and season. Performance regressions use the main controls, fixed effects, and additional controls presented in the table above.
-\item Each row reports a regression coefficient, with player-clustered standard errors in parentheses unless otherwise noted.
+\item To measure future fumbling, I restrict the sample to runners with at least 50 subsequent carries and control for career fumble rate, experience, and season. For the performance regressions, I use the controls and fixed effects from Table~\ref{tab:main} and, for EPA per carry and success rate, also control for the runner's respective pre-fumble performance in the same game.
+\item Each row reports a regression coefficient, with standard errors clustered by player in parentheses unless otherwise noted.
 $^{*}p<0.1$; $^{**}p<0.05$; $^{***}p<0.01$.
 \end{tablenotes}
 \end{threeparttable}
@@ -512,12 +512,12 @@ Lost $\times$ workhorse (pre-window share $\geq 0.6$) & $9.03$ & (7.55) & 507 \\
 Lost $\times$ veteran ($\geq 3$ seasons) & $5.50$ & (7.83) & 507 \\
 Lost $\times$ above-median career fumble rate & $-9.40$ & (8.11) & 507 \\
 Lost $\times$ above-median career yards per carry & $1.59$ & (7.16) & 507 \\
-Lost $\times$ third quarter & $-15.01^{**}$ & (7.26) & 507 \\
+Lost $\times$ third quarter & $-15.01^{**}$ & (7.25) & 507 \\
 Lost $\times$ close game (pre-snap WP 25--75\%) & $8.54$ & (7.46) & 507 \\
 Lost $\times$ trailing at the time & $-4.06$ & (7.77) & 507 \\
 \addlinespace
 Lost fumbles only: opponent touchdown off the turnover & $-2.24$ & (3.43) & 401 \\
-Lost fumbles only: opponent scored any points & $2.34$ & (3.43) & 401 \\
+Lost fumbles only: opponent scored any points & $2.34$ & (3.42) & 401 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
@@ -542,7 +542,7 @@ Earlier-window carry share        & 0.588 & 0.562 & $-0.082$ \\
 Share of all prior team carries   & 0.579 & 0.600 & 0.070 \\
 Runner's prior carries in game    & 6.12  & 6.33  & 0.051 \\
 Runner's prior yards per carry    & 4.74  & 4.42  & $-0.098$ \\
-Runner's prior EPA per carry      & $-0.022$ & $-0.012$ & 0.027 \\
+Runner's prior EPA per carry      & $-0.008$ & 0.006 & 0.040 \\
 Team RB carries before event      & 10.6  & 10.6  & 0.012 \\
 Score differential                & 1.06  & 0.04  & $-0.110$ \\
 Minutes remaining                 & 33.3  & 33.6  & 0.034 \\
